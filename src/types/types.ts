@@ -50,7 +50,9 @@ export interface Rating {
 	date: string;
 }
 
-export type SaveBehavior = 'addToObsidian' | 'saveFile' | 'copyToClipboard';
+export type SaveBehavior = 'addToObsidian' | 'addToNoteplan' | 'saveFile' | 'copyToClipboard';
+
+export type Destination = 'obsidian' | 'noteplan';
 
 export interface ReaderSettings {
 	fontSize: number;
@@ -86,7 +88,8 @@ export interface Settings {
 	};
 	history: HistoryEntry[];
 	ratings: Rating[];
-	saveBehavior: 'addToObsidian' | 'saveFile' | 'copyToClipboard';
+	saveBehavior: 'addToObsidian' | 'addToNoteplan' | 'saveFile' | 'copyToClipboard';
+	destination: Destination;
 }
 
 export interface ModelConfig {

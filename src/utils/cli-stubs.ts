@@ -39,6 +39,7 @@ export const generalSettings: Settings = {
 	history: [],
 	ratings: [],
 	saveBehavior: 'addToObsidian',
+	destination: 'obsidian',
 };
 
 export const loadSettings = async () => {};

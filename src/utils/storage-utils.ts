@@ -37,7 +37,8 @@ export let generalSettings: Settings = {
 	},
 	history: [],
 	ratings: [],
-	saveBehavior: 'addToObsidian'
+	saveBehavior: 'addToObsidian',
+	destination: 'obsidian'
 };
 
 export function setLocalStorage(key: string, value: any): Promise<void> {
@@ -55,7 +56,8 @@ interface StorageData {
 		legacyMode?: boolean;
 		silentOpen?: boolean;
 		openBehavior?: boolean | 'popup' | 'embedded';
-		saveBehavior?: 'addToObsidian' | 'copyToClipboard' | 'saveFile';
+		saveBehavior?: 'addToObsidian' | 'addToNoteplan' | 'copyToClipboard' | 'saveFile';
+		destination?: 'obsidian' | 'noteplan';
 	};
 	vaults?: string[];
 	highlighter_settings?: {
@@ -114,6 +116,7 @@ export async function loadSettings(): Promise<Settings> {
 		defaultPromptContext: '',
 		propertyTypes: [],
 		saveBehavior: 'addToObsidian',
+		destination: 'obsidian',
 		readerSettings: {
 			fontSize: 1.5,
 			lineHeight: 1.6,
@@ -176,7 +179,8 @@ export async function loadSettings(): Promise<Settings> {
 		stats: data.stats || defaultSettings.stats,
 		history: data.history || defaultSettings.history,
 		ratings: data.ratings || defaultSettings.ratings,
-		saveBehavior: data.general_settings?.saveBehavior ?? defaultSettings.saveBehavior
+		saveBehavior: data.general_settings?.saveBehavior ?? defaultSettings.saveBehavior,
+		destination: data.general_settings?.destination ?? defaultSettings.destination
 	};
 
 	generalSettings = loadedSettings;
@@ -198,6 +202,7 @@ export async function saveSettings(settings?: Partial<Settings>): Promise<void> 
 			silentOpen: generalSettings.silentOpen,
 			openBehavior: generalSettings.openBehavior,
 			saveBehavior: generalSettings.saveBehavior,
+			destination: generalSettings.destination,
 		},
 		highlighter_settings: {
 			highlighterEnabled: generalSettings.highlighterEnabled,

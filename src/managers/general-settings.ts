@@ -227,6 +227,7 @@ export function initializeGeneralSettings(): void {
 		initializeHighlighterSettings();
 		initializeExportHighlightsButton();
 		initializeSaveBehaviorDropdown();
+		initializeDestinationDropdown();
 		await initializeUsageChart();
 
 		// Initialize feedback modal close button
@@ -367,8 +368,41 @@ function initializeSaveBehaviorDropdown(): void {
 
     dropdown.value = generalSettings.saveBehavior;
     dropdown.addEventListener('change', () => {
-        const newValue = dropdown.value as 'addToObsidian' | 'copyToClipboard' | 'saveFile';
+        const newValue = dropdown.value as 'addToObsidian' | 'addToNoteplan' | 'copyToClipboard' | 'saveFile';
         saveSettings({ saveBehavior: newValue });
+    });
+}
+
+function updateDestinationDependentUI(): void {
+    const isNoteplan = generalSettings.destination === 'noteplan';
+    const vaultSection = document.querySelector('h3[data-i18n="vaults"]')?.parentElement;
+    const silentOpenItem = document.getElementById('silent-open-toggle')?.closest('.setting-item');
+    const legacyModeItem = document.getElementById('legacy-mode-toggle')?.closest('.setting-item');
+
+    if (vaultSection) vaultSection.style.display = isNoteplan ? 'none' : '';
+    if (silentOpenItem) (silentOpenItem as HTMLElement).style.display = isNoteplan ? 'none' : '';
+    if (legacyModeItem) (legacyModeItem as HTMLElement).style.display = isNoteplan ? 'none' : '';
+
+    const saveBehaviorDropdown = document.getElementById('save-behavior-dropdown') as HTMLSelectElement;
+    if (saveBehaviorDropdown) {
+        const addToAppOption = saveBehaviorDropdown.querySelector('option[value="addToObsidian"]') as HTMLOptionElement;
+        if (addToAppOption) {
+            addToAppOption.textContent = getMessage(isNoteplan ? 'addToNoteplan' : 'addToObsidian');
+        }
+    }
+}
+
+function initializeDestinationDropdown(): void {
+    const dropdown = document.getElementById('destination-dropdown') as HTMLSelectElement;
+    if (!dropdown) return;
+
+    dropdown.value = generalSettings.destination;
+    updateDestinationDependentUI();
+
+    dropdown.addEventListener('change', () => {
+        const newValue = dropdown.value as 'obsidian' | 'noteplan';
+        saveSettings({ destination: newValue });
+        updateDestinationDependentUI();
     });
 }
 

@@ -17,6 +17,9 @@
 	"addProviderTitle": {
 		"message": "Add provider"
 	},
+	"addToNoteplan": {
+		"message": "Add to Noteplan"
+	},
 	"addToObsidian": {
 		"message": "Add to Obsidian"
 	},
@@ -152,6 +155,12 @@
 	},
 	"defaultInterpreterContext": {
 		"message": "Default interpreter context"
+	},
+	"destinationDescription": {
+		"message": "Choose which app to send clipped content to."
+	},
+	"destinationLabel": {
+		"message": "Destination app"
 	},
 	"defaultInterpreterContextDescription": {
 		"message": "Override the context used to interpret prompt variables. Variables can be used here."
